@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9a3412">
+<title>ഉമ്മയുടെ കഥകൾ – കുടുംബ ഓർമ്മകളുടെ പുസ്തകം</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5ec;--card:#fffdf8;--ink:#2b211b;--muted:#7a6a5d;--line:#eadfcf;--brand:#9a3412;--brand2:#c2410c;--warn:#b45309;--bad:#b91c1c;--good:#15803d;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#17110d;--card:#221913;--ink:#f1e8df;--muted:#b3a191;--line:#3a2d24;--brand:#fb923c;--brand2:#f97316;--warn:#f59e0b;--bad:#f87171;--good:#4ade80}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Malayalam",system-ui,sans-serif;font-size:16px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+@media (prefers-color-scheme:dark){header{background:#431407}}
+header h1{font-size:20px;margin:0;flex:1}
+header button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:12px;padding:8px 12px;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.hero{margin:4px 0 16px}.hero p{margin:4px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.tile .ic{font-size:34px}.tile b{font-size:17px}.tile span{color:var(--muted);font-size:13.5px;line-height:1.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;background:var(--brand);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#062a26}}
+.btn.alt{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.small{padding:7px 12px;font-size:14px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+textarea,input[type=text],input[type=password],input[type=number],select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:14.5px}
+.back{background:none;border:0;color:var(--brand);font:inherit;font-weight:600;padding:4px 0;margin-bottom:6px;cursor:pointer}
+.preview{max-width:100%;max-height:260px;border-radius:12px;display:block;margin:10px auto 0}
+.muted{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--bg);border:1px solid var(--line)}
+.pill.high{color:var(--bad);border-color:var(--bad)}.pill.medium{color:var(--warn);border-color:var(--warn)}.pill.low{color:var(--good);border-color:var(--good)}
+.big{font-size:18px;font-weight:700}
+.deadline{background:rgba(180,83,9,.1);border-left:4px solid var(--warn);padding:10px 12px;border-radius:10px;margin:10px 0}
+.warnbox{background:rgba(185,28,28,.08);border-left:4px solid var(--bad);padding:10px 12px;border-radius:10px;margin:10px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+.mic{width:96px;height:96px;border-radius:50%;font-size:40px;border:0;background:var(--brand);color:#fff;display:block;margin:10px auto;cursor:pointer;box-shadow:0 6px 20px rgba(154,52,18,.35)}
+.mic.on{background:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(185,28,28,.5)}100%{box-shadow:0 0 0 22px rgba(185,28,28,0)}}
+.rem{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rem:last-child{border-bottom:0}.rem .t{flex:1}.rem .t small{color:var(--muted)}
+.dish{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.story{border-bottom:1px dashed var(--line);padding:14px 0}.story:last-child{border-bottom:0}
+.story h4{margin:0 0 4px;font-size:18px}.story p{white-space:pre-wrap;margin:6px 0}
+.tag{font-size:12px;background:var(--brand);color:#fff;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+@media (prefers-color-scheme:dark){.tag{color:#062a26}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14.5px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;z-index:50}
+#toast.show{opacity:.95}
+.loading{display:flex;gap:10px;align-items:center;color:var(--muted);padding:12px 0}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+dialog{border:0;border-radius:var(--r);padding:0;max-width:520px;width:92%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:18px}.dlg h3{margin-top:0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 0 30px}
+.hidden{display:none!important}
+.printonly{display:none}
+@media print{header,footer,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.printonly{display:block}main{max-width:none}.card{border:0;padding:0}.story{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 ഉമ്മയുടെ കഥകൾ</h1>
+  <button id="btnSettings" aria-label="Settings">⚙️</button>
+</header>
+
+<main>
+  <!-- STORY -->
+  <section id="v-story">
+    <div class="big noprint">ഓർമ്മകൾ മായും മുമ്പ് എഴുതിവെക്കാം</div>
+    <p class="muted noprint">ഉമ്മ, ഉപ്പ, വല്യുമ്മ... അവരുടെ പഴയ ഓർമ്മകൾ പറയിപ്പിക്കൂ, അല്ലെങ്കിൽ WhatsApp voice note ഇടൂ. സഹായി അത് മനോഹരമായ ഒരു കഥയാക്കി കുടുംബ പുസ്തകത്തിൽ സൂക്ഷിക്കും.</p>
+    <div class="card noprint">
+      <input type="text" id="stWho" placeholder="ആരാണ് പറയുന്നത്? (ഉദാ: ഉമ്മ)">
+      <button class="mic" id="stMic" aria-label="Record">🎙️</button>
+      <textarea id="stText" placeholder="സംസാരിക്കുന്നത് ഇവിടെ എഴുതിവരും. ടൈപ്പ് ചെയ്യുകയും ചെയ്യാം."></textarea>
+      <div class="row" style="margin-top:10px">
+        <label class="btn alt small"><input type="file" id="stAudio" accept="audio/*,.opus,.ogg,.mp3,.wav,.aac,.flac" hidden>🎧 Voice note ഇടുക</label>
+        <span id="stAudioName" class="muted"></span>
+      </div>
+      <button class="btn block" id="stGo" style="margin-top:12px">കഥയാക്കൂ</button>
+      <div class="row" style="margin-top:8px"><button class="btn alt small" id="stDemo">ഉദാഹരണം കാണാം</button></div>
+    </div>
+    <div id="stOut" class="noprint"></div>
+    <div class="card">
+      <div class="printonly"><h1 style="text-align:center">ഞങ്ങളുടെ കുടുംബകഥകൾ</h1></div>
+      <div class="row noprint" style="justify-content:space-between"><h3 style="margin:0">📚 കുടുംബ കഥാപുസ്തകം</h3><button class="btn alt small" onclick="window.print()">🖨️ PDF / Print</button></div>
+      <div id="stBook" class="muted">ഇതുവരെ കഥകളൊന്നുമില്ല</div>
+    </div>
+  </section>
+
+  <footer>ഉമ്മയുടെ കഥകൾ · Created by Shabeer</footer>
+</main>
+
+<dialog id="dlgSettings">
+  <div class="dlg">
+    <h3>⚙️ ക്രമീകരണങ്ങൾ</h3>
+    <p class="muted">aistudio.google.com-ൽ നിന്ന് സൗജന്യമായി ഒരു Gemini API key എടുത്ത് ഇവിടെ ഇടൂ. Key ഈ ഫോണിൽ മാത്രമേ സൂക്ഷിക്കൂ.</p>
+    <label>Gemini API key</label>
+    <input type="password" id="setKey" placeholder="AIza..." autocomplete="off">
+    <label style="display:block;margin-top:10px">മോഡൽ</label>
+    <input type="text" id="setModel" placeholder="gemini-2.5-flash">
+    <p class="muted" style="margin-top:12px">ശ്രദ്ധിക്കുക: സൗജന്യ Gemini key-ൽ അയക്കുന്ന ഫോട്ടോയും വാക്കുകളും Google ഉപയോഗിച്ചേക്കാം. സ്വകാര്യമായ രേഖകൾക്ക് പകരം ഡെമോയ്ക്ക് sample കടലാസുകൾ ഉപയോഗിക്കൂ.</p>
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <button class="btn alt small" id="setClear">എല്ലാ ഡാറ്റയും മായ്ക്കുക</button>
+      <div class="row"><button class="btn alt" id="setCancel">വേണ്ട</button><button class="btn" id="setSave">സേവ്</button></div>
+    </div>
+  </div>
+</dialog>
+<div id="toast"></div>
+
+<script>
+/* ---------- storage ---------- */
+const LS='kathakal_v1';
+const store=(()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}})();
+store.settings=store.settings||{key:'',model:'gemini-2.5-flash'};
+store.stories=store.stories||[];
+function save(){localStorage.setItem(LS,JSON.stringify(store))}
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=a=>(a&&a.length)?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+const olist=a=>(a&&a.length)?'<ol>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'';
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+const loading=(m='സഹായി ആലോചിക്കുന്നു...')=>`<div class="card"><div class="loading"><div class="spin"></div>${esc(m)}</div></div>`;
+const errBox=e=>`<div class="card warnbox">ക്ഷമിക്കണം, ഒരു പ്രശ്നം: ${esc(e.message||e)}<br><span class="muted">Key ശരിയാണോ, ഇന്റർനെറ്റ് ഉണ്ടോ എന്ന് നോക്കൂ.</span></div>`;
+const pad=n=>String(n).padStart(2,'0');
+function nowLocal(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())} (${['ഞായർ','തിങ്കൾ','ചൊവ്വ','ബുധൻ','വ്യാഴം','വെള്ളി','ശനി'][d.getDay()]}, ${new Date().toLocaleDateString('en-US',{weekday:'long'})})`}
+function fmtWhen(at){const d=new Date(at);if(isNaN(d))return at;return d.toLocaleString('ml-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+function speak(text){if(!('speechSynthesis' in window)){toast('ഈ ഫോണിൽ വായിച്ചുകേൾപ്പിക്കാൻ പറ്റില്ല');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ml-IN';const v=speechSynthesis.getVoices().find(v=>/^ml/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}
+
+/* ---------- settings ---------- */
+function openSettings(){$('setKey').value=store.settings.key||'';$('setModel').value=store.settings.model||'gemini-2.5-flash';$('dlgSettings').showModal()}
+$('btnSettings').onclick=openSettings;
+$('setCancel').onclick=()=>$('dlgSettings').close();
+$('setSave').onclick=()=>{store.settings.key=$('setKey').value.trim();store.settings.model=$('setModel').value.trim()||'gemini-2.5-flash';save();$('dlgSettings').close();toast('സേവ് ചെയ്തു')};
+$('setClear').onclick=()=>{if(confirm('എല്ലാ കഥകളും key-യും മായ്ക്കണോ?')){localStorage.removeItem(LS);location.reload()}};
+
+/* ---------- Gemini ---------- */
+async function gemini(parts,schema,temperature=.4){
+  const s=store.settings;
+  if(!s.key){openSettings();throw new Error('ആദ്യം ⚙️-ൽ Gemini key ചേർക്കൂ')}
+  const body={contents:[{role:'user',parts}],generationConfig:{temperature}};
+  if(schema){body.generationConfig.responseMimeType='application/json';body.generationConfig.responseSchema=schema}
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(s.model||'gemini-2.5-flash')}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':s.key},body:JSON.stringify(body)});
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(j.error?.message||('HTTP '+r.status));
+  const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+  if(!t)throw new Error('AI-യിൽ നിന്ന് ഉത്തരം കിട്ടിയില്ല, ഒന്നുകൂടി ശ്രമിക്കൂ');
+  if(!schema)return t;
+  try{return JSON.parse(t)}catch(e){const m=t.match(/\{[\s\S]*\}/);if(m)return JSON.parse(m[0]);throw new Error('ഉത്തരം വായിക്കാൻ പറ്റിയില്ല')}
+}
+const S=(props,req)=>({type:'OBJECT',properties:props,required:req||Object.keys(props)});
+const STR={type:'STRING'},ARR={type:'ARRAY',items:{type:'STRING'}};
+
+/* ---------- media helpers ---------- */
+function readImage(file,max=1600){return new Promise((res,rej)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const sc=Math.min(1,max/Math.max(w,h));w=Math.round(w*sc);h=Math.round(h*sc);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);const d=c.toDataURL('image/jpeg',.85);res({mime:'image/jpeg',data:d.split(',')[1],preview:d})};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('ഫോട്ടോ തുറക്കാൻ പറ്റിയില്ല'))};img.src=url})}
+function readRaw(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=()=>rej(new Error('ഫയൽ വായിക്കാൻ പറ്റിയില്ല'));fr.readAsDataURL(file)})}
+function audioMime(f){if(f.type&&f.type!=='application/octet-stream'){return f.type==='audio/opus'?'audio/ogg':f.type}const ext=(f.name.split('.').pop()||'').toLowerCase();return({opus:'audio/ogg',ogg:'audio/ogg',mp3:'audio/mp3',wav:'audio/wav',aac:'audio/aac',flac:'audio/flac',m4a:'audio/aac'})[ext]||'audio/ogg'}
+
+/* ---------- speech recognition ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function makeListener(btn,box,continuous){
+  let rec=null,on=false,base='';
+  btn.onclick=()=>{
+    if(!SR){toast('ഈ ബ്രൗസറിൽ voice ഇല്ല. Chrome ഉപയോഗിക്കൂ, അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യൂ');return}
+    if(on){rec&&rec.stop();return}
+    rec=new SR();rec.lang='ml-IN';rec.interimResults=true;rec.continuous=continuous;
+    base=box.value?box.value.trim()+' ':'';
+    rec.onresult=e=>{let fin='',tmp='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+' ';else tmp+=t}box.value=(base+fin+tmp).trim()};
+    rec.onerror=e=>{if(e.error==='not-allowed')toast('മൈക്ക് അനുവാദം കൊടുക്കൂ');else if(e.error!=='no-speech'&&e.error!=='aborted')toast('Voice പ്രശ്നം: '+e.error)};
+    rec.onend=()=>{if(on&&continuous){base=box.value?box.value.trim()+' ':'';try{rec.start();return}catch(e){}}on=false;btn.classList.remove('on')};
+    btn._stop=()=>{on=false;rec&&rec.stop()};
+    try{rec.start();on=true;btn.classList.add('on');toast(continuous?'പറഞ്ഞോളൂ... നിർത്താൻ വീണ്ടും അമർത്തൂ':'പറഞ്ഞോളൂ...')}catch(e){toast('മൈക്ക് തുടങ്ങാൻ പറ്റിയില്ല')}
+    if(!continuous)rec.onend=()=>{on=false;btn.classList.remove('on');if(box.value.trim()&&btn.dataset.auto)$(btn.dataset.auto).click()};
+  };
+  return()=>{if(on){on=false;rec&&rec.stop();btn.classList.remove('on')}};
+}
+
+/* ---------- STORIES ---------- */
+let stAudio=null;
+const stopStMic=makeListener($('stMic'),$('stText'),true);
+$('stAudio').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>15*1024*1024){toast('ഫയൽ വളരെ വലുതാണ് (15MB വരെ)');return}try{stAudio={mime:audioMime(f),data:await readRaw(f)};$('stAudioName').textContent='🎧 '+f.name}catch(err){toast(err.message)}};
+const stSchema=S({title:STR,story:STR,one_line:STR,people:ARR,place:STR,period:STR,transcript:STR});
+function storyHTML(s,i){return `<div class="story"><h4>${esc(s.title)}</h4><div class="muted">${esc(s.who?('പറഞ്ഞത്: '+s.who):'')}${s.place?' · 📍 '+esc(s.place):''}${s.period?' · 🕰️ '+esc(s.period):''}</div><p>${esc(s.story)}</p>${s.people?.length?'<div class="muted">👥 '+s.people.map(esc).join(', ')+'</div>':''}${i!=null?`<div class="row noprint" style="margin-top:6px"><button class="btn alt small" onclick="speak(store.stories[${i}].story)">🔊</button><button class="btn alt small" onclick="delStory(${i})">🗑️</button></div>`:''}</div>`}
+function renderBook(){$('stBook').innerHTML=store.stories.length?store.stories.map((s,i)=>storyHTML(s,i)).join(''):'<span class="muted">ഇതുവരെ കഥകളൊന്നുമില്ല</span>'}
+function delStory(i){if(confirm('ഈ കഥ മായ്ക്കണോ?')){store.stories.splice(i,1);save();renderBook()}}
+$('stGo').onclick=async()=>{stopStMic();const t=$('stText').value.trim(),who=$('stWho').value.trim();if(!t&&!stAudio){toast('ആദ്യം ഓർമ്മ പറയൂ, അല്ലെങ്കിൽ voice note ഇടൂ');return}
+  $('stOut').innerHTML=loading('കഥ എഴുതുന്നു...');
+  const parts=[];if(stAudio)parts.push({inline_data:{mime_type:stAudio.mime,data:stAudio.data}});
+  parts.push({text:`You are "Ummayude Kathakal", helping a Malayali family save the memories of their elders. ${who?'The speaker is: '+who+'.':''}
+${stAudio?'Listen to the attached voice recording.':''} ${t?'Spoken/typed memory: """'+t+'"""':''}
+Write it as a warm, short family story in Malayalam (Malayalam script), first person in the speaker's voice, keeping their own words, phrases, names, places and dialect flavour as much as possible. Do not add events that were not said. 120-300 words.
+JSON: title (Malayalam, beautiful short title), story, one_line (one-line summary), people (names mentioned), place, period (approx. time/year if mentioned else ""), transcript (what was said, cleaned, Malayalam).`});
+  try{const o=await gemini(parts,stSchema,.7);const s={...o,who,at:new Date().toISOString()};store.stories.unshift(s);save();renderBook();$('stOut').innerHTML=`<div class="card"><p class="big" style="font-size:17px">✨ പുതിയ കഥ പുസ്തകത്തിൽ ചേർത്തു</p>${storyHTML(s,0)}</div>`;$('stText').value='';stAudio=null;$('stAudioName').textContent='';$('stAudio').value=''}catch(e){$('stOut').innerHTML=errBox(e)}};
+$('stDemo').onclick=()=>{$('stOut').innerHTML=`<div class="card"><span class="tag" style="margin:0">ഉദാഹരണം</span>${storyHTML({title:'മഴക്കാലത്തെ സ്കൂൾ യാത്ര',who:'ഉമ്മ',place:'തിരൂർ',period:'1978 കാലത്ത്',people:['ബാപ്പ','ഇക്കാക്ക'],story:'അന്നൊക്കെ ഞങ്ങൾക്ക് കുടയില്ലായിരുന്നു. വാഴയില തലയിൽ വെച്ചാണ് സ്കൂളിൽ പോയിരുന്നത്. ഇക്കാക്ക മുന്നിൽ നടക്കും, ഞാൻ പിന്നാലെ. വയൽ വരമ്പിലൂടെ നടക്കുമ്പോൾ കാൽ വഴുതി ഒരിക്കൽ ഞാൻ ചെളിയിൽ വീണു. പുസ്തകം മുഴുവൻ നനഞ്ഞു. അന്ന് വൈകുന്നേരം ബാപ്പ ചന്തയിൽ നിന്ന് ഒരു കറുത്ത കുട വാങ്ങിക്കൊണ്ടുവന്നു. ആ കുട കിട്ടിയ ദിവസം ഞാൻ ഉറങ്ങിയത് അത് കെട്ടിപ്പിടിച്ചാണ്.'})}</div>`};
+
+/* ---------- init ---------- */
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+renderBook();
+if(!store.settings.key)setTimeout(()=>toast('തുടങ്ങാൻ ⚙️-ൽ Gemini key ചേർക്കൂ. ഉദാഹരണം key ഇല്ലാതെയും കാണാം.'),600);
+</script>
+</body>
+</html>
